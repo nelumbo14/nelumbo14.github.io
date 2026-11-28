@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Melissa A. Vaughan Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Melissa A. Vaughan — health data analyst and federal healthcare consultant; M.S. Health Informatics candidate, Franklin University.">
@@ -104,6 +108,32 @@ section { padding-block: 64px; border-top: 1px solid var(--line); }
 .facts dt { font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 3px; }
 .facts dd { margin: 0; }
 
+/* Capstone */
+.cap-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-bottom: 40px; }
+.cap-intro > * { min-width: 0; }
+.cap-intro p { margin: 0 0 14px; max-width: 36em; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--hl); border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; margin-bottom: 16px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.cap-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 0.95rem; align-content: start; }
+.cap-facts dt { font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 3px; }
+.cap-facts dd { margin: 0; }
+.cap h3.sub { font: 500 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--hl); margin: 0 0 18px; }
+.arc { list-style: none; counter-reset: arc; padding: 0; margin: 0 0 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.arc li { counter-increment: arc; padding: 18px 20px 0 0; min-width: 0; }
+.arc li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.arc li::before { content: "Part " counter(arc); display: block; font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+.arc h4 { margin: 0 0 8px; font-family: var(--display); font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+.arc p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.artifacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.artifact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.artifact .row { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.artifact h4 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.artifact p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.artifact .fmt { font: 400 0.75rem var(--mono); color: var(--muted); }
+.pill { flex-shrink: 0; font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 6px; border: 1px dashed var(--muted); color: var(--muted); }
+.pill.done { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cap-note { margin: 24px 0 0; color: var(--muted); font-size: 0.9rem; }
+
 /* Work */
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filters button {
@@ -167,8 +197,13 @@ section { padding-block: 64px; border-top: 1px solid var(--line); }
 
 footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem var(--mono); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); }
 
+@media (max-width: 900px) {
+  .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .arc li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
 @media (max-width: 820px) {
-  .hero .wrap, .about, .resume, .contact, .card.wide .body { grid-template-columns: 1fr; gap: 32px; }
+  .hero .wrap, .about, .resume, .contact, .card.wide .body, .cap-intro, .artifacts { grid-template-columns: 1fr; gap: 32px; }
+  .artifacts { gap: 16px; }
   .card.wide .body { gap: 14px; }
   .hero .wrap { padding-block: 48px; }
   .grid { grid-template-columns: 1fr; }
@@ -179,15 +214,20 @@ footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem v
   .entry { grid-template-columns: 1fr; gap: 4px; }
   section { padding-block: 48px; }
   .card-top { flex-direction: column; }
+  .arc { grid-template-columns: 1fr; }
+  .arc li, .arc li + li { padding-left: 0; border-left: 0; }
   .meta { text-align: left; max-width: none; }
 }
 </style>
+</head>
+<body>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">melissa<span>.</span>vaughan</a>
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#capstone">Capstone</a></li>
       <li><a href="#work">Selected work</a></li>
       <li><a href="#resume">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -202,8 +242,8 @@ footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem v
       <h1>Melissa A. Vaughan. Turning clinical and administrative data into <em>evidence for Veteran care</em>.</h1>
       <p class="lede">I am a health data analyst and federal healthcare consultant with more than 23 years of experience. I support program evaluation, data governance and analytics for the Department of Veterans Affairs.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">View selected work</a>
-        <a class="btn" href="#resume">View resume</a>
+        <a class="btn primary" href="#capstone">View capstone</a>
+        <a class="btn" href="#work">Selected work</a>
         <a class="btn" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
@@ -236,6 +276,77 @@ footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem v
       <dt>Clients</dt><dd>VA Office of Suicide Prevention, Office of Mental Health, Office of Research and Development, Office of Information and Technology</dd>
       <dt>Tools</dt><dd>MS SQL Server, T-SQL stored procedures, R and RStudio, Crystal Reports, MS Access</dd>
     </dl>
+  </div>
+</section>
+
+<section id="capstone" class="cap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Capstone: Interpreting Uncertainty in Pompe Disease Variants</h2>
+        <p>M.S. Health Informatics capstone, Franklin University.</p>
+      </div>
+    </div>
+
+    <div class="cap-intro">
+      <div>
+        <span class="status">In progress</span>
+        <p>My child's diagnosis of late-onset Pompe disease led me to study the condition and the role newborn screening plays in finding it early. This capstone brings that experience together with my work as a data analyst.</p>
+        <p>The project uses the Pompe disease GAA variant database, maintained by the Pompe Center at Erasmus MC, to examine how documented variants in the GAA gene are classified, where variants of uncertain significance (VUS) are concentrated, and whether selected variant characteristics help distinguish between classification groups. It also sets out what this kind of analysis can and cannot tell us about an individual variant.</p>
+      </div>
+      <dl class="cap-facts">
+        <dt>Condition</dt><dd>Pompe disease (glycogen storage disease type II)</dd>
+        <dt>Gene</dt><dd>GAA, which encodes the enzyme acid alpha-glucosidase</dd>
+        <dt>Data</dt><dd><a href="https://www.pompevariantdatabase.clmz.nl/pompe_mutations_list.php?orderby=aMut_ID1" target="_blank" rel="noopener">Pompe disease GAA variant database ↗</a>, Pompe Center, Erasmus MC (911 variants listed as of November 2026)</dd>
+        <dt>Methods</dt><dd>Descriptive analysis of classifications; a classification model evaluated on held-out data</dd>
+        <dt>Format</dt><dd>A data story with a map, a diagram and two charts</dd>
+      </dl>
+    </div>
+
+    <h3 class="sub">Story outline</h3>
+    <ol class="arc">
+      <li>
+        <h4>A diagnosis and a screening gap</h4>
+        <p>My child's diagnosis of late-onset Pompe disease, and a U.S. map of which states include Pompe disease in newborn screening.</p>
+      </li>
+      <li>
+        <h4>The genetics in plain language</h4>
+        <p>How the GAA gene helps the body break down glycogen, how some variants disrupt that process, and why VUS results are hard to interpret.</p>
+      </li>
+      <li>
+        <h4>Research questions and findings</h4>
+        <p>How documented variants are classified, where uncertainty is concentrated, and whether variant characteristics separate the classification groups.</p>
+      </li>
+      <li>
+        <h4>What the findings can inform</h4>
+        <p>Where evidence gaps lie and where research should go next. Also, where patterns across groups of variants end and an individual variant still needs more evidence.</p>
+      </li>
+    </ol>
+
+    <h3 class="sub">Planned visuals</h3>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="row"><h4>U.S. map of newborn screening for Pompe disease</h4><span class="pill">Planned</span></div>
+        <p>A state-by-state map of whether each state's newborn screening panel includes Pompe disease. It will cite its source and verification date and mark any state whose status cannot be verified.</p>
+        <span class="fmt">Choropleth map</span>
+      </div>
+      <div class="artifact">
+        <div class="row"><h4>Pompe disease genetics, explained</h4><span class="pill">Planned</span></div>
+        <p>An annotated diagram linking the GAA gene, the enzyme it encodes and the breakdown of glycogen. It will show how reduced enzyme activity leads to glycogen buildup and muscle damage, with a callout on what a VUS classification means.</p>
+        <span class="fmt">Annotated diagram</span>
+      </div>
+      <div class="artifact">
+        <div class="row"><h4>Variant classifications by variant type</h4><span class="pill">Planned</span></div>
+        <p>A stacked bar chart of the share of variants classified as VUS or in other categories within each variant type. Each bar will show its variant count so readers can see where percentages rest on small groups.</p>
+        <span class="fmt">Stacked bar chart</span>
+      </div>
+      <div class="artifact">
+        <div class="row"><h4>Model performance</h4><span class="pill">Planned</span></div>
+        <p>A confusion matrix of how often the model correctly identifies each classification group and where it confuses them. It will use held-out predictions and report the number of variants in each group.</p>
+        <span class="fmt">Confusion matrix</span>
+      </div>
+    </div>
+    <p class="cap-note">Data source: <a href="https://www.pompevariantdatabase.clmz.nl/pompe_mutations_list.php?orderby=aMut_ID1" target="_blank" rel="noopener">Pompe disease GAA variant database</a>, Pompe Center, Erasmus MC. I will link the finished story and code here as each part is completed.</p>
   </div>
 </section>
 
@@ -403,6 +514,9 @@ footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem v
             <div>
               <h4>Master of Science, Health Informatics</h4>
               <div class="org">Franklin University</div>
+              <ul>
+                <li>Capstone (in progress): Interpreting Uncertainty in Pompe Disease Variants, an analysis of GAA variant classifications and variants of uncertain significance.</li>
+              </ul>
             </div>
           </li>
           <li class="entry">
@@ -499,5 +613,5 @@ footer .wrap { padding-block: 28px 40px; color: var(--muted); font: 400 0.8rem v
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
